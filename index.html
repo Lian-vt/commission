@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiAn | Live2Dモデル・イラスト制作</title>
+  <meta name="description" content="Live2Dモデル制作（イラスト＋モデリング）およびキャラクターイラスト制作のご依頼窓口です。">
+
+  <!-- OGP設定（公開時にURLとOGP画像パスを差し替えてください / 推奨画像サイズ: 1200x630px） -->
+  <meta property="og:title" content="LiAn | Live2Dモデル・イラスト制作">
+  <meta property="og:description" content="キャラクターデザイン・パーツ分けイラストからLive2Dモデリングまで一貫制作。ご依頼・料金・規約のご案内ページです。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/img/ogp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@lian_obata">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text-main: #18181b;
+      --text-sub: #52525b;
+      --border: #e4e4e7;
+      --accent: #18181b;
+      --accent-hover: #3f3f46;
+      --badge-open-bg: #ecfdf5;
+      --badge-open-text: #047857;
+      --badge-closed-bg: #fef2f2;
+      --badge-closed-text: #b91c1c;
+      --max-w: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+    }
+
+    body {
+      font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 250, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    nav a {
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    /* Layout */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 36px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 72px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    /* 受付中: status-open / 満枠・停止中: status-closed */
+    .status-open {
+      background: var(--badge-open-bg);
+      color: var(--badge-open-text);
+    }
+
+    .status-closed {
+      background: var(--badge-closed-bg);
+      color: var(--badge-closed-text);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--text-sub);
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-main);
+    }
+
+    .btn-disabled {
+      background: #f4f4f5;
+      border-color: var(--border);
+      color: #a1a1aa;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    /* Works */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .works-more {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    button.work-card {
+      width: 100%;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: zoom-in;
+    }
+
+    .lightbox {
+      border: none;
+      padding: 0;
+      background: transparent;
+      max-width: 92vw;
+      max-height: 92vh;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(24, 24, 27, 0.85);
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 6px;
+    }
+
+    .lightbox-close {
+      display: block;
+      margin: 10px auto 0;
+      background: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .work-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-2px);
+      border-color: #a1a1aa;
+    }
+
+    .work-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #f4f4f5;
+      overflow: hidden;
+    }
+
+    .work-thumb {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a1a1aa;
+      font-size: 13px;
+      object-fit: cover;
+    }
+
+    .work-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(24, 24, 27, 0.82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .work-info {
+      padding: 16px;
+    }
+
+    .work-tag {
+      font-size: 11px;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .work-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Menu & Price */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .price-card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .h3-sub {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .price-amount {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-amount .tax {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-left: 4px;
+    }
+
+    .price-amount .delivery {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .price-list {
+      list-style: none;
+      font-size: 14px;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-list li::before {
+      content: "・";
+      color: var(--text-main);
+    }
+
+    .note-box {
+      background: #f4f4f5;
+      border-radius: 6px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note-box strong {
+      color: var(--text-main);
+    }
+
+    /* Flow */
+    .flow-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .flow-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .flow-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .flow-item h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .flow-item p {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* Terms */
+    .terms-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    .terms-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .terms-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .terms-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-main);
+    }
+
+    .terms-list strong {
+      color: var(--text-main);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .contact-card p {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* Template Accordion */
+    .template-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 24px;
+    }
+
+    .template-box summary {
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .template-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .template-box summary::after {
+      content: "＋";
+      font-size: 16px;
+      color: var(--text-sub);
+    }
+
+    .template-box[open] summary::after {
+      content: "－";
+    }
+
+    .template-content {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .template-pre {
+      background: #f4f4f5;
+      border-radius: 6px;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .copy-msg {
+      font-size: 12px;
+      color: var(--badge-open-text);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .copy-msg.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 16px;
+      }
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+      html {
+        scroll-padding-top: 96px;
+      }
+      main {
+        padding: 0 16px;
+      }
+      section {
+        padding: 52px 0;
+      }
+      .hero {
+        padding: 56px 0 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">LiAn</a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#works">Works</a>
+        <a href="#menu">Menu &amp; Price</a>
+        <a href="#flow">Flow</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <!-- 満枠・受付停止時は class="status-badge status-closed" に変更し、文言を書き換えてください -->
+      <div class="status-badge status-open">
+        <span class="status-dot"></span>
+        <span>2027年1月より制作開始のご依頼受付中</span>
+      </div>
+      <h1>Live2D Model &amp;<br>Character Illustration</h1>
+      <p>
+        キャラクターデザイン・パーツ分けイラスト制作からLive2Dモデリングまで一貫して承ります。
+        品質維持のため同時進行数を制限しており、事前相談・お見積もり制でのご案内となります。
+      </p>
+      <div class="cta-group">
+        <a href="#contact" class="btn btn-primary">ご依頼・ご相談はこちら</a>
+        <a href="#menu" class="btn btn-outline">料金・制作範囲を見る</a>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section id="works">
+      <h2 class="section-title">Works</h2>
+      <p class="section-sub">制作サンプル（クリックで動画・拡大表示）</p>
+      <div class="works-grid">
+        <a href="https://youtu.be/HNgogET-tro" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb-wrap">
+            <img src="https://i.ytimg.com/vi/HNgogET-tro/hqdefault.jpg" alt="VTuberモデルサンプル" class="work-thumb" loading="lazy">
+            <span class="work-badge">▶ 動作サンプル</span>
+          </div>
+          <div class="work-info">
+            <div class="work-tag">Live2D Model</div>
+            <div class="work-title">オリジナルVTuberモデル（サンプル）</div>
+          </div>
+        </a>
+
+        <a href="https://youtu.be/LrwfsWDN9LU" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb-wrap">
+            <img src="https://i.ytimg.com/vi/LrwfsWDN9LU/hqdefault.jpg" alt="シオン・バット・ベリアル様 Live2Dモデル" class="work-thumb" loading="lazy">
+            <span class="work-badge">▶ 動作サンプル</span>
+          </div>
+          <div class="work-info">
+            <div class="work-tag">Live2D Model</div>
+            <div class="work-title">シオン・バット・ベリアル様</div>
+          </div>
+        </a>
+
+        <a href="https://youtu.be/s4JgcUkcBNQ" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb-wrap">
+            <img src="https://i.ytimg.com/vi/s4JgcUkcBNQ/hqdefault.jpg" alt="鬼の男の子 Live2Dモデル" class="work-thumb" loading="lazy">
+            <span class="work-badge">▶ 動作サンプル</span>
+          </div>
+          <div class="work-info">
+            <div class="work-tag">Live2D Model</div>
+            <div class="work-title">オリジナルモデル「鬼の男の子」（nizima販売）</div>
+          </div>
+        </a>
+
+        <button type="button" class="work-card js-lightbox" data-full="img/works/sanmenzu.png">
+          <div class="work-thumb-wrap">
+            <img src="img/works/sanmenzu.png" alt="尾幡りあん 三面図" class="work-thumb" loading="lazy">
+            <span class="work-badge">＋ 拡大</span>
+          </div>
+          <div class="work-info">
+            <div class="work-tag">Character Design</div>
+            <div class="work-title">キャラクターデザイン（三面図）</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="works-more">
+        <a href="https://obatalian.myportfolio.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">ポートフォリオをもっと見る</a>
+      </div>
+
+      <dialog class="lightbox" id="lightbox">
+        <img src="" alt="拡大画像" id="lightbox-img">
+        <button type="button" class="lightbox-close" id="lightbox-close">閉じる</button>
+      </dialog>
+    </section>
+
+    <!-- Menu & Price -->
+    <section id="menu">
+      <h2 class="section-title">Menu &amp; Price</h2>
+      <p class="section-sub">料金目安（個人様・直接ご依頼／銀行振込基準）</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-label">PLAN 01</div>
+          <h3>Live2Dモデル一式<span class="h3-sub">（イラスト＋基本モデリング）</span></h3>
+          <div class="price-amount">
+            ¥200,000〜<span class="tax">（税込）</span>
+            <span class="delivery">納期目安：着手から約60日</span>
+          </div>
+          <ul class="price-list">
+            <li>全身パーツ分けイラスト制作</li>
+            <li>Live2D基本モデリング（VTube Studio対応／導入ガイド付き）※VTube Studio以外のトラッキングソフト（nizima LIVE等）での動作は保証いたしません</li>
+            <li>基本動作（顔XYZ・体XYZ・呼吸・髪揺れ・物理演算）</li>
+            <li>表情差分 3種（青ざめ・頬染め・ぐるぐる目）</li>
+            <li>腕の動き・振り向きなどの高度な可動や、衣装・髪型などの差分は別途お見積もり</li>
+            <li>商用利用権込み（著作権は非譲渡）</li>
+            <li>オプション：編集用データ（パーツ分けPSD・cmo3）のお渡し ＋¥50,000</li>
+            <li>オプション：著作権譲渡 ＋¥100,000</li>
+            <li>オプション：表情差分の追加 1種 ＋¥5,000〜（内容により変動）</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-label">PLAN 02</div>
+          <h3>キャラクター立ち絵・キービジュアル<span class="h3-sub">（背景なし）</span></h3>
+          <div class="price-amount">
+            ¥100,000〜<span class="tax">（税込）</span>
+            <span class="delivery">納期目安：着手から約30日</span>
+          </div>
+          <ul class="price-list">
+            <li>全身立ち絵・キービジュアル（背景なし・単色／透過PNG納品）</li>
+            <li>背景をご希望の場合は要相談</li>
+            <li>複雑な装飾・小物は別途お見積もり</li>
+            <li>商用利用・二次利用は用途に応じて別途ご案内</li>
+            <li>著作権は非譲渡（オプション：著作権譲渡 ＋¥50,000）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-box">
+        <div>
+          <strong>制作工程の公開によるお値引き：</strong>YouTubeでの制作配信やXでの制作工程の投稿をご許可いただける場合、制作費の10%をお値引きします（デビュー前にデザインが公開されることにご同意いただける方が対象。実績非公開の場合は対象外）。ご許可いただいた場合も、スケジュール等により配信・投稿できないことがありますが、その場合もお値引きは適用します。
+        </div>
+        <div>
+          <strong>実績公開について：</strong>制作物は、デビュー（お披露目）後に実績として公開いたします。デビュー日が未定や延期の場合も、納品から3か月後には公開できるものとします（延長をご希望の場合は事前にご相談ください）。著作権譲渡の場合も、原則として実績として掲載いたします。実績として公開できない場合は、非公開料金（制作費の＋30%）を申し受けます。
+        </div>
+        <div>
+          <strong>法人様のご依頼について：</strong>法人様からのご依頼は、著作権譲渡込みの価格（Live2Dモデル一式 ¥300,000〜／立ち絵・キービジュアル ¥150,000〜）にて別途お見積もりいたします。なお、当方は適格請求書発行事業者ではありません（インボイス非対応）。
+        </div>
+        <div>
+          <strong>お支払い方法について：</strong>直接ご依頼は「銀行振込（原則前払い）」となります。振込手数料はお客様のご負担にてお願いいたします。クレジットカード・コンビニ払いをご希望の場合は、SKIMAまたはココナラよりご依頼ください（各プラットフォームの手数料分が上乗せされます）。
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow -->
+    <section id="flow">
+      <h2 class="section-title">Flow</h2>
+      <p class="section-sub">ご依頼から納品までの流れ</p>
+      <ol class="flow-list">
+        <li class="flow-item">
+          <div class="flow-step">STEP 01</div>
+          <h3>事前相談・お見積もり</h3>
+          <p>フォームよりご希望内容をお送りください。内容とスケジュールを確認し、お見積もりと着手可能日をご案内します。</p>
+        </li>
+        <li class="flow-item">
+          <div class="flow-step">STEP 02</div>
+          <h3>ご入金・着手</h3>
+          <p>お見積もり合意後、銀行振込（振込手数料はお客様のご負担）にて前払いでご入金いただきます。入金確認をもって正式受注・制作着手となります。</p>
+        </li>
+        <li class="flow-item">
+          <div class="flow-step">STEP 03</div>
+          <h3>ラフ確認（修正2回まで）</h3>
+          <p>カラーラフをご提出します。デザイン・構成の変更はこの段階までとなります。</p>
+        </li>
+        <li class="flow-item">
+          <div class="flow-step">STEP 04</div>
+          <h3>清書・モデリング</h3>
+          <p>確定したラフをもとにパーツ分け清書を行い、モデリングを実施します。清書以降の修正は、当方の不備がある場合のみ承ります。</p>
+        </li>
+        <li class="flow-item">
+          <div class="flow-step">STEP 05</div>
+          <h3>動作確認・納品</h3>
+          <p>動作確認動画をご確認いただきます（微調整は1回まで）。ご確認後、データ一式を納品します。</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Terms -->
+    <section id="terms">
+      <h2 class="section-title">Terms</h2>
+      <p class="section-sub">ご依頼前に必ずご確認ください</p>
+      <div class="terms-box">
+        <ul class="terms-list">
+          <li><strong>リテイク回数と範囲：</strong>無料修正はラフ段階まで（計2回）といたします。清書以降の修正は、当方の不備がある場合のみ承ります。Live2Dモデルは、動作確認時の微調整を1回まで承ります。清書・パーツ分け・モデリング着手後の大幅な仕様変更やデザイン修正は、原則お受けできないか別途追加料金が発生します。</li>
+          <li><strong>納期と返信遅延：</strong>制作期間の目安は着手から約60日です。確認のご連絡から3日以上ご返信がない場合、遅延日数に応じて納期を自動的に延長させていただきます。</li>
+          <li><strong>納品後のサポート・新衣装対応：</strong>モデルはVTube Studioでの動作に対応しています（その他のトラッキングソフトでの動作は保証いたしません）。ご依頼前に、お使いの環境でVTube Studioが動くことをご確認ください。VTube Studioの導入手順をまとめた導入ガイドを同梱しておりますが、個別の導入・設定サポート（通話・チャット対応等）は承っておりません。納品時のデータ不備（動作不良等）を除き、納品後の個別対応および当方での新規衣装・差分追加は原則お受けしておりません。他クリエイター様による新衣装制作・パーツ改変は許可しております（編集用PSD・cmo3データが必要な場合は有料オプション〔＋¥50,000〕にてご購入ください）。</li>
+          <li><strong>著作権・実績公開：</strong>著作権は原則として当方に帰属し、ご購入者様には使用許諾をお渡しします。著作権譲渡をご希望の場合は、オプション（Live2Dモデル ＋¥100,000／立ち絵・キービジュアル ＋¥50,000）にて承ります。法人様は譲渡込みのお見積もりとなります。譲渡の場合も、実績としての公開と制作者名の表記はお願いしております。自作発言・二次配布・AI学習への利用は禁止です。制作物はデビュー（お披露目）後、ポートフォリオやSNSにて実績として公開する場合があります（デビュー日が未定・延期の場合も納品から3か月後には公開可。公開不可の場合は、非公開料金として制作費の＋30%を申し受けます）。</li>
+          <li><strong>デザイン・参考資料：</strong>キャラクターは10代後半以上の年齢設定に限ります。AI生成画像を使用したデザインでのご依頼はお受けしておりません。デザインからお任せの場合は、参考画像を2〜3枚ご用意ください。参考資料（イメージ画像）は雰囲気や方向性の参考としてのみ使用し、トレース・模写は行いません。ご提供いただく資料の権利については、ご依頼者様の責任でご確認ください。既存のキャラクターや他者のデザインに酷似する内容のご依頼はお受けできません。</li>
+          <li><strong>キャンセル：</strong>ご入金後のキャンセルは、進行状況に応じた制作費をご負担いただきます（原則として返金はいたしかねます）。キャンセル・中止となった場合も、ラフおよび制作途中のデータの著作権は当方に帰属します。それらを使用すること、他の制作者に提供すること、トレースや参考にして制作することはお断りしております。SKIMA・ココナラ経由のご依頼は、各サービスの規定に従います。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">ご依頼・お見積もり窓口（すべて事前相談制）</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div>
+            <h3>直接のご依頼（銀行振込）</h3>
+            <p>手数料がかからない基準価格でのご案内です。法人様・個人様ともにこちらからご相談いただけます。ご連絡はメールにて行います。振込手数料はお客様のご負担となります。</p>
+          </div>
+          <!-- Googleフォーム等のURLに差し替えてください -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdf4sqt5-0tF0BSHFX_okGWItc_k9Uw3Z11Y51zS1733aRJOw/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ご依頼・ご相談フォームへ</a>
+        </div>
+        <div class="contact-card">
+          <div>
+            <h3>プラットフォーム経由<span class="h3-sub">（カード決済・コンビニ払い）</span></h3>
+            <p>クレジットカード・コンビニ払いをご希望の方はこちら（手数料上乗せ価格）。ご購入の前に、まずメッセージでご相談ください。内容が決まりましたら、こちらからお見積もりをお送りしますので、その内容でご購入手続きをお願いします。制作開始時期もご相談時にお知らせください。<br>※現在準備中です。準備が整い次第、こちらでご案内します。</p>
+          </div>
+          <div class="cta-group">
+            <!-- 各プロフィール・出品URLに差し替えてください -->
+            <span class="btn btn-disabled" aria-disabled="true">SKIMA（準備中）</span>
+            <span class="btn btn-disabled" aria-disabled="true">ココナラ（準備中）</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div>
+            <h3>完成済みモデル販売（即納）</h3>
+            <p>一点物の完成済みLive2Dモデルを出品しています。納期を待たずに活動を開始したい方向けです。</p>
+          </div>
+          <a href="https://nizima.com/Profile/516731" target="_blank" rel="noopener noreferrer" class="btn btn-outline">nizima ショップを見る</a>
+        </div>
+      </div>
+
+      <!-- SKIMA / ココナラ / DM相談で共通して使えるコピー用テンプレート -->
+      <details class="template-box">
+        <summary>事前相談用テンプレート（SKIMA・ココナラでのご相談用）</summary>
+        <div class="template-content">
+          <pre id="inquiry-template" class="template-pre">【お名前（活動名）】
+【ご依頼種別】（個人 / 法人）
+【ご希望のプラン】（Live2Dモデル一式 / キャラクター立ち絵・キービジュアル）
+【立ち絵・キービジュアルの方】背景（なし / 希望あり：要相談）・使用する場面やサイズ
+【使用用途】（配信・動画 / グッズ化 / 企業プロモーション / その他）
+【ご予算（オプション込みの総額）】
+【キャラクターデザイン】（デザイン資料あり / デザインからお任せ）
+【デザイン資料ありの方】デザインの権利（ご自身のデザイン / デザイナーさんの許可あり）・資料のURL
+【デザインからお任せの方】性別・年齢感（10代後半以上）・種族やモチーフ・髪型と髪色・目の色・服装・性格や雰囲気・イメージカラー・NG要素・参考画像2〜3枚
+【ポーズ・表情のご希望】
+【トラッキング環境】（VTube Studioがお使いの環境で問題なく動くか。デフォルトのアバターでご確認ください）
+【オプション】（編集用データ（PSD・cmo3）/ 著作権譲渡 / 表情差分の追加：追加したい表情）
+【制作開始時期・納期のご希望】（デビュー予定日があればお知らせください）
+【制作工程の公開】（許可する：制作費の10%お値引き / 許可しない）
+【実績公開】（可 / デビュー後に公開：最長で納品から3か月 / 不可：非公開料金 制作費の＋30%）
+【その他ご要望】</pre>
+          <div class="copy-row">
+            <button type="button" class="btn btn-outline btn-sm" id="copy-btn">テンプレートをコピー</button>
+            <span class="copy-msg" id="copy-msg">コピーしました</span>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 LiAn. All rights reserved.</span>
+    <span><a href="https://obatalian.myportfolio.com/" target="_blank" rel="noopener noreferrer">Portfolio</a>　<a href="https://x.com/lian_obata" target="_blank" rel="noopener noreferrer">X (Twitter)</a></span>
+  </footer>
+
+  <script>
+    const copyBtn = document.getElementById('copy-btn');
+    const copyMsg = document.getElementById('copy-msg');
+    const templateText = document.getElementById('inquiry-template').textContent;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(templateText);
+        copyMsg.classList.add('show');
+        setTimeout(() => copyMsg.classList.remove('show'), 2000);
+      } catch (e) {
+        alert('コピーに失敗しました。手動で選択してコピーしてください。');
+      }
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.js-lightbox').forEach((el) => {
+      el.addEventListener('click', () => {
+        lightboxImg.src = el.dataset.full;
+        lightbox.showModal();
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+  </script>
+
+</body>
+</html>
