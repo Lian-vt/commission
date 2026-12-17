@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>LiAn 作品集</title>
+<meta name="claude:search" content="イラストレーター／Live2DモデラーLiAnの作品集ページ。イラスト、VTuberの立ち絵・三面図、SD、Live2Dをカテゴリのボタンで絞り込み、画像を押すと拡大できる。白い背景のギャラリー、ポートフォリオ。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LiAnの作品集。イラスト・VTuber立ち絵・SD・Live2D。">
+<meta property="og:title" content="LiAn | Works">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lian-vt.github.io/commission/works.html">
+<meta property="og:image" content="https://lian-vt.github.io/commission/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fafafa;--ink:#18181b;--sub:#52525b;--line:#e4e4e7}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-padding-top:130px}
+body{font:15px/1.7 "Noto Sans JP",-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.in{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:.08em}
+.logo img{width:36px;height:36px;border-radius:50%}
+header nav{display:flex;gap:22px;font-size:13px;font-weight:500;color:var(--sub)}header nav a:hover{color:var(--ink)}
+.top{padding:44px 0 26px}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.2;letter-spacing:.02em}
+.top p{color:var(--sub);margin-top:8px}
+h2{font-size:22px;letter-spacing:.04em}.sub{font-size:13px;color:var(--sub);margin-bottom:20px}
+section.cat{padding:44px 0 12px}
+.row{--h:300px;display:flex;flex-wrap:wrap;gap:24px 16px;align-items:flex-start}
+.row::after{content:"";flex:9999 1 0}
+.item{flex:var(--r) 1 calc(var(--r)*var(--h));max-width:calc(var(--r)*var(--h)*1.7);background:none;border:0;text-align:left;cursor:zoom-in}
+.big{--h:320px}.big::after{content:none}
+.pic{display:block;position:relative;aspect-ratio:var(--r);background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .2s}
+.item:hover .pic,.vid:hover .vpic{border-color:#71717a}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.cap{display:block;padding-top:8px;font-size:13px;line-height:1.5}
+.tag{display:block;font-size:12px;color:var(--sub)}.ttl{display:block;font-weight:500;overflow-wrap:anywhere}
+.bar{position:sticky;top:0;z-index:9;background:rgba(250,250,250,.94);backdrop-filter:blur(8px);border-block:1px solid var(--line);margin-top:34px}
+.bar .in{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+.bar button{flex:none;min-height:44px;padding:0 18px;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:500}
+.bar button:hover{border-color:var(--ink)}.bar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}
+.vpic{display:block;position:relative;aspect-ratio:16/9;background:#27272a;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vpic img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;right:10px;bottom:10px;background:rgba(24,24,27,.85);color:#fff;font-size:12px;padding:4px 10px;border-radius:4px}
+.end{margin:56px 0 64px;padding:36px 24px;border-top:1px solid var(--line);text-align:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;background:var(--ink);color:#fff;border-radius:6px;font-weight:500;margin-top:16px}.btn:hover{background:#3f3f46}.btn.alt{background:#fff;color:var(--ink);border:1px solid #a1a1aa}.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}.alt:hover{background:#fff;border-color:var(--ink)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--sub)}footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:24px}
+dialog{border:0;background:none;margin:auto;max-width:96vw;max-height:96dvh;color:#fff;text-align:center}
+dialog::backdrop{background:rgba(24,24,27,.9)}
+dialog img{display:block;margin:auto;max-width:94vw;max-height:78dvh;border-radius:6px;background:#fff}
+dialog p{padding:8px 0;font-size:14px}
+dialog button{min-height:44px;min-width:72px;padding:0 16px;background:#fff;color:var(--ink);border:0;border-radius:6px;margin:0 4px;font-size:14px}
+.num{display:inline-block;margin-bottom:2px;background:#fde047;color:#18181b;font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px}
+.ask{display:block;color:#b91c1c;font-size:13px}
+.note{background:#fef9c3;font-size:13px}.note .in{padding-block:8px}
+[hidden]{display:none!important}
+@media(max-width:640px){.bar .in{flex-wrap:wrap}.bar button{padding:0 12px;font-size:13px}.in{padding:0 16px}.row{--h:190px;gap:18px 10px}.big{--h:230px}.vids{grid-template-columns:1fr}header nav{gap:14px}.top{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header><div class="in"><a class="logo" href="./"><img src="img/icon.jpg" alt="">LiAn</a><nav aria-label="メインナビゲーション"><a href="./">Home</a><a href="./#menu">Menu &amp; Price</a><a href="./#contact">Contact</a></nav></div></header>
+<main>
+<div class="in" id="selected"><div class="top"><h1>Works</h1><p>イラスト・VTuber立ち絵・SD・Live2D（画像を押すと拡大します）</p></div>
+<div class="row big"><button type="button" class="item" style="--r:0.713" data-full="img/works/w/i01.jpg" data-cap="姫崎莉波（学園アイドルマスター）"><span class="pic"><img src="img/works/w/i01.jpg" alt="姫崎莉波（学園アイドルマスター）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">姫崎莉波（学園アイドルマスター）</span></span></button>
+<button type="button" class="item" style="--r:1.797" data-full="img/works/w/t02.jpg" data-cap="VTuberグループ様 制服デザイン・立ち絵"><span class="pic"><img src="img/works/w/t02.jpg" alt="VTuberグループ様 制服デザイン・立ち絵" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">VTuberグループ様 制服デザイン・立ち絵</span></span></button>
+<button type="button" class="item" style="--r:0.471" data-full="img/works/w/t01.jpg" data-cap="シオン・バット・ベリアル様 新衣装"><span class="pic"><img src="img/works/w/t01.jpg" alt="シオン・バット・ベリアル様 新衣装" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">シオン・バット・ベリアル様 新衣装</span></span></button>
+<button type="button" class="item" style="--r:1.15" data-full="img/works/w/i03.jpg" data-cap="東方とモアイ様 × 尾幡りあん コラボイラスト"><span class="pic"><img src="img/works/w/i03.jpg" alt="東方とモアイ様 × 尾幡りあん コラボイラスト" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">東方とモアイ様 × 尾幡りあん コラボイラスト</span></span></button>
+<button type="button" class="item" style="--r:1.192" data-full="img/works/w/i04.jpg" data-cap="白上フブキ・黒上フブキ（ホロライブ）／痛車用のご依頼"><span class="pic"><img src="img/works/w/i04.jpg" alt="白上フブキ・黒上フブキ（ホロライブ）／痛車用のご依頼" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">白上フブキ・黒上フブキ（ホロライブ）／痛車用のご依頼</span></span></button>
+<button type="button" class="item" style="--r:0.715" data-full="img/works/w/s01.jpg" data-cap="秘密結社holoX（ホロライブ）"><span class="pic"><img src="img/works/w/s01.jpg" alt="秘密結社holoX（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">秘密結社holoX（ホロライブ）</span></span></button></div></div>
+<div class="bar"><div class="in" role="group" aria-label="カテゴリ">
+<button type="button" data-f="all" aria-pressed="true">すべて</button><button type="button" data-f="illust" aria-pressed="false">イラスト</button><button type="button" data-f="tachie" aria-pressed="false">立ち絵（VTuber）</button><button type="button" data-f="sd" aria-pressed="false">SD</button><button type="button" data-f="live2d" aria-pressed="false">Live2D</button>
+</div></div>
+<div class="in" id="cats">
+<section class="cat" data-c="illust" id="illust"><h2>イラスト</h2><p class="sub">1枚絵・キービジュアル・ファンアート</p><div class="row"><button type="button" class="item" style="--r:0.713" data-full="img/works/w/i01.jpg" data-cap="姫崎莉波（学園アイドルマスター）"><span class="pic"><img src="img/works/w/i01_t.jpg" alt="姫崎莉波（学園アイドルマスター）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">姫崎莉波（学園アイドルマスター）</span></span></button>
+<button type="button" class="item" style="--r:0.713" data-full="img/works/w/i02.jpg" data-cap="姫崎莉波（学園アイドルマスター）"><span class="pic"><img src="img/works/w/i02_t.jpg" alt="姫崎莉波（学園アイドルマスター）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">姫崎莉波（学園アイドルマスター）</span></span></button>
+<button type="button" class="item" style="--r:1.15" data-full="img/works/w/i03.jpg" data-cap="東方とモアイ様 × 尾幡りあん コラボイラスト"><span class="pic"><img src="img/works/w/i03_t.jpg" alt="東方とモアイ様 × 尾幡りあん コラボイラスト" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">東方とモアイ様 × 尾幡りあん コラボイラスト</span></span></button>
+<button type="button" class="item" style="--r:1.192" data-full="img/works/w/i04.jpg" data-cap="白上フブキ・黒上フブキ（ホロライブ）／痛車用のご依頼"><span class="pic"><img src="img/works/w/i04_t.jpg" alt="白上フブキ・黒上フブキ（ホロライブ）／痛車用のご依頼" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">白上フブキ・黒上フブキ（ホロライブ）／痛車用のご依頼</span></span></button>
+<button type="button" class="item" style="--r:0.503" data-full="img/works/w/i05.jpg" data-cap="沙花叉クロヱ（ホロライブ）"><span class="pic"><img src="img/works/w/i05_t.jpg" alt="沙花叉クロヱ（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">沙花叉クロヱ（ホロライブ）</span></span></button>
+<button type="button" class="item" style="--r:0.442" data-full="img/works/w/i06.jpg" data-cap="博衣こより（ホロライブ）"><span class="pic"><img src="img/works/w/i06_t.jpg" alt="博衣こより（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">博衣こより（ホロライブ）</span></span></button>
+<button type="button" class="item" style="--r:0.424" data-full="img/works/w/i07.jpg" data-cap="沙花叉クロヱ（ホロライブ）"><span class="pic"><img src="img/works/w/i07_t.jpg" alt="沙花叉クロヱ（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">沙花叉クロヱ（ホロライブ）</span></span></button>
+<button type="button" class="item" style="--r:1.188" data-full="img/works/w/i08.jpg" data-cap="尾幡りあん 制服"><span class="pic"><img src="img/works/w/i08_t.jpg" alt="尾幡りあん 制服" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん 制服</span></span></button>
+<button type="button" class="item" style="--r:0.713" data-full="img/works/w/i09.jpg" data-cap="尾幡りあん 巫女"><span class="pic"><img src="img/works/w/i09_t.jpg" alt="尾幡りあん 巫女" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん 巫女</span></span></button>
+<button type="button" class="item" style="--r:0.81" data-full="img/works/w/i10.jpg" data-cap="尾幡りあん キービジュアル"><span class="pic"><img src="img/works/w/i10_t.jpg" alt="尾幡りあん キービジュアル" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん キービジュアル</span></span></button>
+<button type="button" class="item" style="--r:0.748" data-full="img/works/w/i11.jpg" data-cap="尾幡りあん メイド"><span class="pic"><img src="img/works/w/i11_t.jpg" alt="尾幡りあん メイド" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん メイド</span></span></button>
+<button type="button" class="item" style="--r:0.737" data-full="img/works/w/i13.jpg" data-cap="尾幡りあん Tシャツ"><span class="pic"><img src="img/works/w/i13_t.jpg" alt="尾幡りあん Tシャツ" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん Tシャツ</span></span></button>
+<button type="button" class="item" style="--r:0.692" data-full="img/works/w/i14.jpg" data-cap="尾幡りあん JK"><span class="pic"><img src="img/works/w/i14_t.jpg" alt="尾幡りあん JK" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん JK</span></span></button>
+<button type="button" class="item" style="--r:1.778" data-full="img/works/w/i15.jpg" data-cap="歌ってみた動画用イラスト（猫茶おちゃび様・尾幡りあん）"><span class="pic"><img src="img/works/w/i15_t.jpg" alt="歌ってみた動画用イラスト（猫茶おちゃび様・尾幡りあん）" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">歌ってみた動画用イラスト（猫茶おちゃび様・尾幡りあん）</span></span></button>
+<button type="button" class="item" style="--r:1.414" data-full="img/works/w/i16.jpg" data-cap="VTuber事務所のキャラクター"><span class="pic"><img src="img/works/w/i16_t.jpg" alt="VTuber事務所のキャラクター" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">VTuber事務所のキャラクター</span></span></button>
+<button type="button" class="item" style="--r:0.707" data-full="img/works/w/i17.jpg" data-cap="大神ミオ（ホロライブ）"><span class="pic"><img src="img/works/w/i17_t.jpg" alt="大神ミオ（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">大神ミオ（ホロライブ）</span></span></button>
+<button type="button" class="item" style="--r:0.707" data-full="img/works/w/i18.jpg" data-cap="雪花ラミィ（ホロライブ）"><span class="pic"><img src="img/works/w/i18_t.jpg" alt="雪花ラミィ（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">雪花ラミィ（ホロライブ）</span></span></button>
+<button type="button" class="item" style="--r:1.414" data-full="img/works/w/i19.jpg" data-cap="がうる・ぐら（ホロライブEnglish）"><span class="pic"><img src="img/works/w/i19_t.jpg" alt="がうる・ぐら（ホロライブEnglish）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">がうる・ぐら（ホロライブEnglish）</span></span></button>
+<button type="button" class="item" style="--r:0.715" data-full="img/works/w/i20.jpg" data-cap="博衣こより（ホロライブ）"><span class="pic"><img src="img/works/w/i20_t.jpg" alt="博衣こより（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">博衣こより（ホロライブ）</span></span></button>
+<button type="button" class="item" style="--r:0.715" data-full="img/works/w/i21.jpg" data-cap="沙花叉クロヱ（ホロライブ）"><span class="pic"><img src="img/works/w/i21_t.jpg" alt="沙花叉クロヱ（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">沙花叉クロヱ（ホロライブ）</span></span></button></div></section>
+<section class="cat" data-c="tachie" id="tachie"><h2>立ち絵（VTuber）</h2><p class="sub">立ち絵・衣装・三面図</p><div class="row"><button type="button" class="item" style="--r:0.471" data-full="img/works/w/t01.jpg" data-cap="シオン・バット・ベリアル様 新衣装"><span class="pic"><img src="img/works/w/t01_t.jpg" alt="シオン・バット・ベリアル様 新衣装" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">シオン・バット・ベリアル様 新衣装</span></span></button>
+<button type="button" class="item" style="--r:1.797" data-full="img/works/w/t02.jpg" data-cap="VTuberグループ様 制服デザイン・立ち絵"><span class="pic"><img src="img/works/w/t02_t.jpg" alt="VTuberグループ様 制服デザイン・立ち絵" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">VTuberグループ様 制服デザイン・立ち絵</span></span></button>
+<button type="button" class="item" style="--r:0.556" data-full="img/works/w/t03.jpg" data-cap="尾幡りあん"><span class="pic"><img src="img/works/w/t03_t.jpg" alt="尾幡りあん" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん</span></span></button>
+<button type="button" class="item" style="--r:0.585" data-full="img/works/w/t04.jpg" data-cap="尾幡りあん"><span class="pic"><img src="img/works/w/t04_t.jpg" alt="尾幡りあん" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん</span></span></button>
+<button type="button" class="item" style="--r:1.778" data-full="img/works/w/t05.jpg" data-cap="尾幡りあん 三面図"><span class="pic"><img src="img/works/w/t05_t.jpg" alt="尾幡りあん 三面図" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん 三面図</span></span></button>
+<button type="button" class="item" style="--r:0.499" data-full="img/works/w/t06.jpg" data-cap="シオン・バット・ベリアル様"><span class="pic"><img src="img/works/w/t06_t.jpg" alt="シオン・バット・ベリアル様" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">シオン・バット・ベリアル様</span></span></button>
+<button type="button" class="item" style="--r:1.778" data-full="img/works/w/t07.jpg" data-cap="シオン・バット・ベリアル様 三面図"><span class="pic"><img src="img/works/w/t07_t.jpg" alt="シオン・バット・ベリアル様 三面図" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">シオン・バット・ベリアル様 三面図</span></span></button>
+<button type="button" class="item" style="--r:0.651" data-full="img/works/w/t08.jpg" data-cap="凪沙なずな様"><span class="pic"><img src="img/works/w/t08_t.jpg" alt="凪沙なずな様" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">凪沙なずな様</span></span></button>
+<button type="button" class="item" style="--r:0.514" data-full="img/works/w/t09.jpg" data-cap="凪沙なずな様 立ち絵"><span class="pic"><img src="img/works/w/t09_t.jpg" alt="凪沙なずな様 立ち絵" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">凪沙なずな様 立ち絵</span></span></button>
+<button type="button" class="item" style="--r:1.778" data-full="img/works/w/t10.jpg" data-cap="凪沙なずな様 三面図"><span class="pic"><img src="img/works/w/t10_t.jpg" alt="凪沙なずな様 三面図" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">凪沙なずな様 三面図</span></span></button>
+<button type="button" class="item" style="--r:1.778" data-full="img/works/w/t10.jpg" data-cap="凪沙なずな様 三面図"><span class="pic"><img src="img/works/w/t10_t.jpg" alt="凪沙なずな様 三面図" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">凪沙なずな様 三面図</span></span></button>
+<button type="button" class="item" style="--r:0.354" data-full="img/works/w/t11.jpg" data-cap="鬼の男の子（nizima販売）"><span class="pic"><img src="img/works/w/t11_t.jpg" alt="鬼の男の子（nizima販売）" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">鬼の男の子（nizima販売）</span></span></button>
+<button type="button" class="item" style="--r:0.492" data-full="img/works/w/t12.jpg" data-cap="オリジナルキャラクター"><span class="pic"><img src="img/works/w/t12_t.jpg" alt="オリジナルキャラクター" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">オリジナルキャラクター</span></span></button>
+<button type="button" class="item" style="--r:0.589" data-full="img/works/w/t13.jpg" data-cap="個人のお客様 和装・女性"><span class="pic"><img src="img/works/w/t13_t.jpg" alt="個人のお客様 和装・女性" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">個人のお客様 和装・女性</span></span></button>
+<button type="button" class="item" style="--r:0.846" data-full="img/works/w/t14.jpg" data-cap="個人のお客様 和装・男性"><span class="pic"><img src="img/works/w/t14_t.jpg" alt="個人のお客様 和装・男性" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">個人のお客様 和装・男性</span></span></button>
+<button type="button" class="item" style="--r:0.468" data-full="img/works/w/t15.jpg" data-cap="個人のお客様 男性"><span class="pic"><img src="img/works/w/t15_t.jpg" alt="個人のお客様 男性" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">個人のお客様 男性</span></span></button>
+<button type="button" class="item" style="--r:0.473" data-full="img/works/w/t16.jpg" data-cap="個人のお客様 男性"><span class="pic"><img src="img/works/w/t16_t.jpg" alt="個人のお客様 男性" loading="lazy"></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">個人のお客様 男性</span></span></button></div></section>
+<section class="cat" data-c="sd" id="sd"><h2>SD</h2><p class="sub">ちびキャラ</p><div class="row"><button type="button" class="item" style="--r:0.715" data-full="img/works/w/s01.jpg" data-cap="秘密結社holoX（ホロライブ）"><span class="pic"><img src="img/works/w/s01_t.jpg" alt="秘密結社holoX（ホロライブ）" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">秘密結社holoX（ホロライブ）</span></span></button>
+<button type="button" class="item" style="--r:0.776" data-full="img/works/w/s02.jpg" data-cap="雨海ルカ"><span class="pic"><img src="img/works/w/s02_t.jpg" alt="雨海ルカ" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">雨海ルカ</span></span></button>
+<button type="button" class="item" style="--r:0.816" data-full="img/works/w/s03.jpg" data-cap="天晴ひなた"><span class="pic"><img src="img/works/w/s03_t.jpg" alt="天晴ひなた" loading="lazy"></span><span class="cap"><span class="tag">Fan Art</span><span class="ttl">天晴ひなた</span></span></button>
+<button type="button" class="item" style="--r:0.713" data-full="img/works/w/s04.jpg" data-cap="尾幡りあん SD"><span class="pic"><img src="img/works/w/s04_t.jpg" alt="尾幡りあん SD" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん SD</span></span></button>
+<button type="button" class="item" style="--r:0.713" data-full="img/works/w/s05.jpg" data-cap="尾幡りあん SD"><span class="pic"><img src="img/works/w/s05_t.jpg" alt="尾幡りあん SD" loading="lazy"></span><span class="cap"><span class="tag">Original</span><span class="ttl">尾幡りあん SD</span></span></button></div></section>
+<section class="cat" data-c="live2d" id="live2d"><h2>Live2D</h2><p class="sub">動作サンプル（YouTubeが開きます）</p><div class="vids"><a class="vid" href="https://youtu.be/HNgogET-tro" target="_blank" rel="noopener noreferrer"><span class="vpic"><img src="https://i.ytimg.com/vi/HNgogET-tro/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">▶ 動画を見る</span></span><span class="cap"><span class="tag">Original</span><span class="ttl">オリジナルVTuberモデル（サンプル）</span></span></a>
+<a class="vid" href="https://youtu.be/LrwfsWDN9LU" target="_blank" rel="noopener noreferrer"><span class="vpic"><img src="https://i.ytimg.com/vi/LrwfsWDN9LU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">▶ 動画を見る</span></span><span class="cap"><span class="tag">Client Work</span><span class="ttl">シオン・バット・ベリアル様</span></span></a>
+<a class="vid" href="https://youtu.be/s4JgcUkcBNQ" target="_blank" rel="noopener noreferrer"><span class="vpic"><img src="https://i.ytimg.com/vi/s4JgcUkcBNQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play">▶ 動画を見る</span></span><span class="cap"><span class="tag">Original</span><span class="ttl">鬼の男の子（nizima販売）</span></span></a></div></section>
+<div class="end"><p>制作のご依頼・ご相談を承っています。</p><a class="btn" href="./#contact">ご依頼・ご相談はこちら</a> <a class="btn alt" href="./#menu">料金を見る</a></div>
+</div>
+</main>
+<footer><div class="in"><span>&copy; 2026 LiAn. 画像の無断転載・AI学習への使用を禁じます。</span><a href="https://x.com/lian_obata" target="_blank" rel="noopener noreferrer">X (Twitter)</a></div></footer>
+<dialog id="lb" aria-label="拡大画像"><img id="li" src="data:," alt=""><p id="lc"></p><button type="button" id="lp">前へ</button><button type="button" id="lx">閉じる</button><button type="button" id="ln">次へ</button></dialog>
+<script>
+{const $=i=>document.getElementById(i),lb=$('lb'),items=[...document.querySelectorAll('.item')];let list=[],k=0;
+const show=n=>{k=(n+list.length)%list.length;const d=list[k].dataset;$('li').src=d.full;$('li').alt=d.cap;$('lc').textContent=d.cap};
+items.forEach(b=>b.addEventListener('click',()=>{list=[...b.parentNode.children];show(list.indexOf(b));lb.showModal()}));
+$('lp').onclick=()=>show(k-1);$('ln').onclick=()=>show(k+1);$('lx').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+const bs=[...document.querySelectorAll('[data-f]')];
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.cat').forEach(s=>s.hidden=b.dataset.f!=='all'&&s.dataset.c!==b.dataset.f);const y=document.querySelector('.bar').offsetTop;if(scrollY>y)scrollTo(0,y)}));}
+</script>
+<script src="count.js"></script>
+</body>
+</html>
